@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}{{ event.title }} - EventBook{% endblock %}
+{% block content %}
+<div class="row">
+    <!-- Event details section -->
+    <div class="col-md-8">
+        {% if event.image %}
+        <img src="{{ event.image.url }}" class="img-fluid rounded mb-4" alt="{{ event.title }}">
+        {% endif %}
+        <h1>{{ event.title }}</h1>
+        <div class="d-flex gap-2 mb-3">
+            <span class="badge bg-primary fs-6">{{ event.get_status_display }}</span>
+            {% if event.available_seats > 0 %}
+            <span class="badge bg-success fs-6">{{ event.available_seats }} seats available</span>
+            {% else %}
+            <span class="badge bg-danger fs-6">Fully Booked</span>
+            {% endif %}
+        </div>
+        <div class="mb-4">
+            <p><i class="fas fa-map-marker-alt text-primary me-2"></i><strong>Venue:</strong> {{ event.venue }}</p>
+            <p><i class="fas fa-calendar text-primary me-2"></i><strong>Date & Time:</strong> {{ event.date|date:"F d, Y - H:i" }}</p>
+            <p><i class="fas fa-users text-primary me-2"></i><strong>Capacity:</strong> {{ event.capacity }} | <strong>Booked:</strong> {{ event.booked_count }}</p>
+        </div>
+        <h4>About This Event</h4>
+        <p>{{ event.description }}</p>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow">
+            <div class="card-body">
+                <h5 class="card-title">Book Your Spot</h5>
+                <!-- Show booking status and actions based on user's authentication and booking status -->
+                {% if user.is_authenticated %}
+                    <!-- If the user has a confirmed booking, show booking details and cancellation option -->
+                    {% if user_booking %}
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle me-1"></i>
+                        You're booked! <br>
+                        <strong>Booking ID:</strong> {{ user_booking.short_id }}
+                    </div>
+                    <a href="{% url 'cancel_booking' user_booking.booking_id %}" class="btn btn-outline-danger w-100">
+                        Cancel Booking
+                    </a>
+                    {% elif event.is_available %}
+                    <a href="{% url 'book_event' event.pk %}" class="btn btn-primary w-100 btn-lg">
+                        <i class="fas fa-ticket-alt me-1"></i>Book Now
+                    </a>
+                    <!-- Show a warning if the event is not available for booking, with specific messages based on the reason -->
+                    {% else %}
+                    <div class="alert alert-warning">
+                        {% if event.available_seats == 0 %}This event is fully booked.
+                        {% elif event.status != 'upcoming' %}This event is {{ event.get_status_display|lower }}.
+                        {% else %}Booking not available.{% endif %}
+                    </div>
+                    {% endif %}
+                <!-- Show login option if the user is not authenticated -->
+                {% else %}
+                <p class="text-muted">Please log in to book this event.</p>
+                <a href="{% url 'login' %}?next={{ request.path }}" class="btn btn-primary w-100">Login to Book</a>
+                {% endif %}
+
+                <!-- Admin controls for editing and deleting the event, visible only to admin users -->
+                {% if user.is_authenticated and user.is_admin_user %}
+                <hr>
+                <a href="{% url 'edit_event' event.pk %}" class="btn btn-outline-secondary w-100 mb-2">
+                    <i class="fas fa-edit me-1"></i>Edit Event
+                </a>
+                <a href="{% url 'delete_event' event.pk %}" class="btn btn-outline-danger w-100">
+                    <i class="fas fa-trash me-1"></i>Delete Event
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Back to events list button -->
+<div class="mt-3">
+    <a href="{% url 'event_list' %}" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i>Back to Events
+    </a>
+</div>
+{% endblock %}

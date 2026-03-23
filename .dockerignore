@@ -1,0 +1,45 @@
+# Ignore files and directories that should not be copied into the Docker image to keep the image clean and secure.
+
+# Virtual environment — Docker installs its own inside the container
+eventbooking_env/
+
+# Environment variables — never copy secrets into the image
+.env
+.env.example
+
+# Database files
+db.sqlite3
+
+# Git files — not needed inside the container
+.git
+.gitignore
+
+# Docker files themselves — no need to copy these in
+Dockerfile
+docker-compose.yml
+.dockerignore
+
+# Python cache files — Docker will generate its own
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Static files — collected fresh inside the container during build
+staticfiles/
+
+# Media uploads — served from S3 in production
+media/
+
+# Test and development tools
+.coverage
+*.log
+
+# IDE and OS files
+.vscode/
+.idea/
+*.DS_Store
+Thumbs.db
+
+# GitHub Actions — not needed in the container
+.github/

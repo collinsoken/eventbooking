@@ -1,0 +1,12 @@
+Hi {{ booking.user.username }},
+
+Your booking is confirmed! 🎉
+
+Event: {{ booking.event.title }}
+Date: {{ booking.event.date|date:"F d, Y - H:i" }}
+Venue: {{ booking.event.venue }}
+Booking ID: {{ booking.short_id }}
+
+Please keep this email as your booking confirmation.
+
+Thank you for using EventBook!

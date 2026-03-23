@@ -1,0 +1,12 @@
+Hi {{ booking.user.username }},
+
+Your booking has been cancelled.
+
+Event: {{ booking.event.title }}
+Date: {{ booking.event.date|date:"F d, Y - H:i" }}
+Venue: {{ booking.event.venue }}
+Booking ID: {{ booking.short_id }}
+
+If you cancelled this by mistake, you may re-book if seats are still available.
+
+Thank you for using EventBook!

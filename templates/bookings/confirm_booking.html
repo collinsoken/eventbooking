@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Confirm Booking{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white"><h5>Confirm Your Booking</h5></div>
+            <div class="card-body">
+                <h5>{{ event.title }}</h5>
+                <p><i class="fas fa-map-marker-alt me-2"></i>{{ event.venue }}</p>
+                <p><i class="fas fa-calendar me-2"></i>{{ event.date|date:"F d, Y - H:i" }}</p>
+                <p><i class="fas fa-chair me-2"></i>{{ event.available_seats }} seats remaining</p>
+                <hr>
+                <p>By clicking confirm, your seat will be reserved and a confirmation email will be sent to <strong>{{ user.email }}</strong>.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-success me-2"><i class="fas fa-check me-1"></i>Confirm Booking</button>
+                    <a href="{% url 'event_detail' event.pk %}" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

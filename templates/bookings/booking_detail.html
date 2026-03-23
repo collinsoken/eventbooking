@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Booking {{ booking.short_id }} - EventBook{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-7">
+        <div class="card shadow">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-ticket-alt me-2"></i>Booking Confirmation
+                </h4>
+            </div>
+            <div class="card-body p-4">
+                <div class="text-center mb-4">
+                    <span class="badge bg-{% if booking.status == 'confirmed' %}success{% else %}secondary{% endif %} fs-5 px-4 py-2">
+                        {{ booking.get_status_display }}
+                    </span>
+                </div>
+
+                <h5 class="text-muted">Booking Reference</h5>
+                <p class="font-monospace fs-4 fw-bold">{{ booking.short_id }}</p>
+                <hr>
+
+                <h5 class="text-muted">Event Details</h5>
+                <p><strong>Event:</strong> {{ booking.event.title }}</p>
+                <p><strong>Date:</strong> {{ booking.event.date|date:"F d, Y - H:i" }}</p>
+                <p><strong>Venue:</strong> {{ booking.event.venue }}</p>
+                <hr>
+
+                <h5 class="text-muted">Attendee Details</h5>
+                <p><strong>Name:</strong> {{ booking.user.get_full_name|default:booking.user.username }}</p>
+                <p><strong>Email:</strong> {{ booking.user.email }}</p>
+                <hr>
+
+                <p class="text-muted small">Booked on: {{ booking.booked_at|date:"F d, Y at H:i" }}</p>
+
+                <div class="d-flex gap-2 mt-3">
+                    <a href="{% url 'my_bookings' %}" class="btn btn-outline-secondary">
+                        <i class="fas fa-arrow-left me-1"></i>My Bookings
+                    </a>
+                    {% if booking.status == 'confirmed' %}
+                    <a href="{% url 'cancel_booking' booking.booking_id %}" class="btn btn-outline-danger">
+                        Cancel Booking
+                    </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

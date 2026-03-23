@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Delete User{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-danger shadow">
+            <div class="card-header bg-danger text-white"><h5>Confirm User Deletion</h5></div>
+            <div class="card-body">
+                <p>Delete user <strong>{{ target_user.username }}</strong> ({{ target_user.email }})?</p>
+                <p class="text-danger">This will also cancel all their bookings.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger me-2">Delete User</button>
+                    <a href="{% url 'manage_users' %}" class="btn btn-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}EventBook - Discover & Book Events{% endblock %}
+{% block content %}
+
+<!-- Hero Section -->
+<div class="p-5 mb-4 bg-dark text-white rounded-3 text-center">
+    <h1 class="display-4 fw-bold">Discover & Book Events</h1>
+    <p class="lead">Find amazing events near you and book your seat in seconds.</p>
+    <a href="{% url 'event_list' %}" class="btn btn-light btn-lg">Browse All Events</a>
+</div>
+
+<!-- Upcoming Events -->
+<h2 class="mb-4">Upcoming Events</h2>
+{% if events %}
+<div class="row row-cols-1 row-cols-md-3 g-4">
+    {% for event in events %}
+    <div class="col">
+        <!-- Event Card -->
+        <div class="card h-100 shadow-sm">
+            <!-- Show event image if available, otherwise show a placeholder -->
+            {% if event.image %}
+            <img src="{{ event.image.url }}" class="card-img-top" style="height:180px;object-fit:cover;" alt="{{ event.title }}">
+            {% else %}
+            <div class="card-img-top bg-primary d-flex align-items-center justify-content-center text-white" style="height:180px;">
+                <i class="fas fa-calendar fa-3x"></i>
+            </div>
+            {% endif %}
+            <div class="card-body">
+                <!-- Show event title, venue, date, and a short description -->
+                <h5 class="card-title">{{ event.title }}</h5>
+                <p class="text-muted small"><i class="fas fa-map-marker-alt me-1"></i>{{ event.venue }}</p>
+                <p class="text-muted small"><i class="fas fa-clock me-1"></i>{{ event.date|date:"M d, Y - H:i" }}</p>
+                <p class="card-text">{{ event.description|truncatechars:100 }}</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between align-items-center">
+                <!-- Show available seats with a badge, and a button to view details -->
+                <span class="badge bg-{% if event.is_available %}success{% else %}danger{% endif %}">
+                    {{ event.available_seats }} seats left
+                </span>
+                <a href="{% url 'event_detail' event.pk %}" class="btn btn-primary btn-sm">View Details</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<!-- Show a message if there are no upcoming events -->
+<div class="text-center text-muted py-5">
+    <i class="fas fa-calendar-times fa-3x mb-3"></i>
+    <p>No upcoming events at the moment. Check back soon!</p>
+</div>
+{% endif %}
+{% endblock %}

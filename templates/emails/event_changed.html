@@ -1,0 +1,12 @@
+Hi {{ user.username }},
+
+An event you have booked has been updated.
+
+Event: {{ event.title }}
+New Date: {{ event.date|date:"F d, Y - H:i" }}
+Venue: {{ event.venue }}
+Status: {{ event.get_status_display }}
+
+Please log in to view the latest event details.
+
+Thank you for using EventBook!

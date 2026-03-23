@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}My Bookings - EventBook{% endblock %}
+{% block content %}
+<h2 class="mb-4">My Bookings</h2>
+{% if bookings %}
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    {% for booking in bookings %}
+    <div class="col">
+        <div class="card shadow-sm h-100 border-{% if booking.status == 'confirmed' %}success{% else %}secondary{% endif %}">
+            <div class="card-body">
+                <div class="d-flex justify-content-between">
+                    <h5>{{ booking.event.title }}</h5>
+                    <span class="badge bg-{% if booking.status == 'confirmed' %}success{% else %}secondary{% endif %}">
+                        {{ booking.get_status_display }}
+                    </span>
+                </div>
+                <p class="text-muted small mb-1"><i class="fas fa-hashtag me-1"></i>Booking ID: <strong>{{ booking.short_id }}</strong></p>
+                <p class="text-muted small mb-1"><i class="fas fa-map-marker-alt me-1"></i>{{ booking.event.venue }}</p>
+                <p class="text-muted small mb-1"><i class="fas fa-calendar me-1"></i>{{ booking.event.date|date:"M d, Y - H:i" }}</p>
+                <p class="text-muted small mb-0"><i class="fas fa-clock me-1"></i>Booked: {{ booking.booked_at|date:"M d, Y" }}</p>
+            </div>
+            <div class="card-footer d-flex justify-content-between">
+                <a href="{% url 'event_detail' booking.event.pk %}" class="btn btn-outline-primary btn-sm">View Event</a>
+                {% if booking.status == 'confirmed' %}
+                <a href="{% url 'booking_detail' booking.booking_id %}" class="btn btn-outline-secondary btn-sm">View Ticket</a>
+                <a href="{% url 'cancel_booking' booking.booking_id %}" class="btn btn-outline-danger btn-sm">Cancel</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="text-center py-5 text-muted">
+    <i class="fas fa-ticket-alt fa-3x mb-3"></i>
+    <p>You have no bookings yet.</p>
+    <a href="{% url 'event_list' %}" class="btn btn-primary">Browse Events</a>
+</div>
+{% endif %}
+{% endblock %}

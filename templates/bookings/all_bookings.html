@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}All Bookings - Admin{% endblock %}
+{% block content %}
+<h2 class="mb-4">All Bookings</h2>
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr><th>Booking ID</th><th>User</th><th>Event</th><th>Status</th><th>Booked At</th></tr>
+        </thead>
+        <tbody>
+            {% for booking in bookings %}
+            <tr>
+                <td class="font-monospace small">{{ booking.short_id }}</td>
+                <td>{{ booking.user.username }}<br><small class="text-muted">{{ booking.user.email }}</small></td>
+                <td>{{ booking.event.title }}<br><small class="text-muted">{{ booking.event.date|date:"M d, Y" }}</small></td>
+                <td><span class="badge bg-{% if booking.status == 'confirmed' %}success{% else %}secondary{% endif %}">{{ booking.get_status_display }}</span></td>
+                <td>{{ booking.booked_at|date:"M d, Y H:i" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
