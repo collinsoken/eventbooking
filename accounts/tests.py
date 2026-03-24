@@ -3,6 +3,7 @@ from django.urls import reverse
 from accounts.models import CustomUser
 
 
+#  Test
 class UserRegistrationTest(TestCase):
 
     def test_register_page_loads(self):
