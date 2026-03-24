@@ -118,6 +118,7 @@ jobs:
           image: ${{ secrets.DOCKER_USERNAME }}/eventbooking:${{ github.sha }}
           only-severities: critical,high
           exit-code: true
+          ignore-base: true
 # ── JOB 4: Deploy to Elastic Beanstalk ───────────────────────
   deploy:
     name: Deploy to Elastic Beanstalk

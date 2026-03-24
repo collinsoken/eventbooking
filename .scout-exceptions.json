@@ -1,0 +1,9 @@
+{
+  "ignore": [
+    {
+      "cve": "CVE-2025-69720",
+      "reason": "No fix available for ncurses base image vulnerability — monitored for patch release",
+      "expires": "2026-12-01"
+    }
+  ]
+}
