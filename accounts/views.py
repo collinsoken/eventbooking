@@ -17,7 +17,7 @@ def register_view(request):
         form = RegisterForm(request.POST)
         if form.is_valid():
             user = form.save()
-            login(request, user) # Log the user in immediately after registration
+            login(request, user)  # Log the user in immediately after registration
             messages.success(request, f'Welcome, {user.username}! Your account has been created.')
             return redirect('event_list')
     else:

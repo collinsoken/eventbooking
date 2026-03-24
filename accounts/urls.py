@@ -13,14 +13,14 @@ urlpatterns = [
     # Password reset views using Django's built-in auth views
     path('password-reset/',
          auth_views.PasswordResetView.as_view(template_name='accounts/password_reset.html',
-                                               email_template_name='emails/password_reset_email.html',
-                                               success_url='/accounts/password-reset/done/'),
+                                              email_template_name='emails/password_reset_email.html',
+                                              success_url='/accounts/password-reset/done/'),
          name='password_reset'),
     path('password-reset/done/',
          auth_views.PasswordResetDoneView.as_view(template_name='accounts/password_reset_done.html'),
          name='password_reset_done'),
     path('password-reset-confirm/<uidb64>/<token>/',
          auth_views.PasswordResetConfirmView.as_view(template_name='accounts/password_reset_confirm.html',
-                                                      success_url='/accounts/login/'),
+                                                     success_url='/accounts/login/'),
          name='password_reset_confirm'),
 ]

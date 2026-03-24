@@ -1,0 +1,118 @@
+name: CI Pipeline
+ 
+# When to run this pipeline
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+ 
+jobs:
+ 
+  # Static Code Analysis 
+  code_analysis:
+    name: Static Code Analysis
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0  # SonarQube needs full history
+ 
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.14"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+ 
+      - name: Flake8 — code style check
+        run: flake8 .
+ 
+      - name: Bandit — security vulnerability scan
+        run: bandit -r . -x ./migrations,./.venv -ll
+ 
+      - name: pip-audit — dependency vulnerability scan
+        run: pip-audit -r requirements.txt
+ 
+      - name: SonarQube Cloud analysis
+        uses: SonarSource/sonarcloud-github-action@master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+ 
+  # Tests (only runs if code_analysis passes)
+  tests:
+    name: Run Django Tests
+    runs-on: ubuntu-latest
+    needs: code_analysis
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: eventbooking_test
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v3
+ 
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.14"
+ 
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+      - name: Run migrations
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/eventbooking_test
+          DJANGO_SETTINGS_MODULE: eventbooking.settings.testing
+        run: python manage.py migrate
+ 
+      - name: Run tests
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/eventbooking_test
+          DJANGO_SETTINGS_MODULE: eventbooking.settings.testing
+        run: python manage.py test
+
+  # ── JOB 3: Docker Scout CVE Scan ──────────────────────────────
+  docker_scout:
+    name: Docker Scout CVE Scan
+    runs-on: ubuntu-latest
+    needs: tests    # only runs if tests job passes
+ 
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+ 
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+ 
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+ 
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ secrets.DOCKER_USERNAME }}/eventbooking:${{ github.sha }}
+ 
+      - name: Run Docker Scout CVE scan
+        uses: docker/scout-action@v1
+        with:
+          command: cves
+          image: ${{ secrets.DOCKER_USERNAME }}/eventbooking:${{ github.sha }}
+          only-severities: critical,high
+          exit-code: true

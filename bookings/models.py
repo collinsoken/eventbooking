@@ -13,11 +13,11 @@ class Booking(models.Model):
 
     # Generate a unique booking ID using UUID
     booking_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
-    
+
     # Link the booking to a user and an event, with appropriate relationships
     user = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE,
-                              related_name='bookings')
-    
+                             related_name='bookings')
+
     # Link the booking to an event, allowing access to related bookings from the event model
     event = models.ForeignKey(Event, on_delete=models.CASCADE, related_name='bookings')
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='confirmed')

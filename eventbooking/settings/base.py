@@ -100,9 +100,9 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Auth settings
 # Setting the custom user model to our CustomUser defined in accounts/models.py
-AUTH_USER_MODEL = 'accounts.CustomUser' 
+AUTH_USER_MODEL = 'accounts.CustomUser'
 
-LOGIN_URL = '/accounts/login/' 
+LOGIN_URL = '/accounts/login/'
 LOGIN_REDIRECT_URL = '/events/'
 LOGOUT_REDIRECT_URL = '/'
 

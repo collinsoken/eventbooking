@@ -10,6 +10,7 @@ from django.db import transaction
 from events.models import Event
 from .models import Booking
 
+
 @login_required
 # This view handles the booking process for an event.
 def book_event(request, event_pk):
@@ -25,13 +26,13 @@ def book_event(request, event_pk):
     if existing:
         messages.warning(request, 'You have already booked this event.')
         return redirect('event_detail', pk=event_pk)
-    
+
     # Clean up any cancelled bookings so a fresh one can be created
     Booking.objects.filter(user=request.user, event=event, status='cancelled').delete()
 
     # Check if event has capacity before allowing booking
     if request.method == 'POST':
-        with transaction.atomic(): # Start a transaction to ensure atomicity of the booking process
+        with transaction.atomic():  # Start a transaction to ensure atomicity of the booking process
             # Re-check capacity inside a transaction to prevent overbooking in concurrent scenarios
             confirmed_count = event.bookings.filter(status='confirmed').select_for_update().count()
             if confirmed_count >= event.capacity:
@@ -86,7 +87,7 @@ def booking_detail(request, booking_id):
 
 @login_required
 def all_bookings(request):
-   # Only allow admin users to access the list of all bookings
+    # Only allow admin users to access the list of all bookings
     if not request.user.is_admin_user():
         messages.error(request, 'Access denied.')
         return redirect('event_list')
@@ -97,7 +98,8 @@ def all_bookings(request):
 def _send_booking_confirmation(booking):
     # Send a booking confirmation email to the user
     subject = f'Booking Confirmed: {booking.event.title}'
-    message = render_to_string('emails/booking_confirmation.html', {'booking': booking}) # Render the email template with booking details
+    # Render the email template with booking details
+    message = render_to_string('emails/booking_confirmation.html', {'booking': booking})
     send_mail(subject, message, settings.DEFAULT_FROM_EMAIL, [booking.user.email], fail_silently=True)
 
 

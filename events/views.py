@@ -8,6 +8,7 @@ from .models import Event
 from .forms import EventForm
 from bookings.models import Booking
 
+
 # View to display the home page with upcoming events
 def home(request):
     # Show only the next 6 upcoming events on the home page
@@ -23,7 +24,7 @@ def event_list(request):
     # If a status filter is applied, filter the events accordingly
     if status_filter:
         events = events.filter(status=status_filter)
-    # Pass the current filter and available status choices to the template for rendering the filter UI    
+    # Pass the current filter and available status choices to the template for rendering the filter UI
     return render(request, 'events/event_list.html', {
         'events': events,
         'status_filter': status_filter,
