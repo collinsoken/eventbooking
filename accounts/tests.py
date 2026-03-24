@@ -25,7 +25,7 @@ class UserRegistrationTest(TestCase):
         self.assertEqual(response.status_code, 200)
 
     def test_user_can_login(self):
-        user = CustomUser.objects.create_user(
+        CustomUser.objects.create_user(
             username='testuser',
             password='TestPass123!'  # NOSONAR
         )
@@ -34,3 +34,4 @@ class UserRegistrationTest(TestCase):
             'password': 'TestPass123!',  # NOSONAR
         })
         self.assertRedirects(response, reverse('event_list'))
+        
