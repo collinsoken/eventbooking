@@ -34,4 +34,3 @@ class UserRegistrationTest(TestCase):
             'password': 'TestPass123!',  # NOSONAR
         })
         self.assertRedirects(response, reverse('event_list'))
-        
