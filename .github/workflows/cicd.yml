@@ -165,4 +165,3 @@ jobs:
         run: |
           pip install awsebcli
           eb init eventbooking --region ${{ secrets.AWS_REGION }} --platform "Python 3.14"
-          eb ssh --command "source /var/app/venv/*/bin/activate && cd /var/app/current && python manage.py migrate"
