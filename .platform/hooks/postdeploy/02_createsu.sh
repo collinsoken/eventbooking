@@ -4,7 +4,7 @@ cd /var/app/current
 python manage.py shell -c "
 from accounts.models import CustomUser
 if not CustomUser.objects.filter(username='admin').exists():
-    user = CustomUser.objects.create_superuser('admin', 'admin@example.com', 'yourpassword')
+    user = CustomUser.objects.create_superuser('collins', 'kcswag007@gmail.com', '@pass123')
     user.role = 'admin'
     user.save()
     print('Superuser created')
