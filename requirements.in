@@ -1,0 +1,10 @@
+Django==5.2.12
+Pillow
+crispy-bootstrap5
+django-crispy-forms
+django-environ
+gunicorn
+psycopg2-binary
+django-storages
+boto3
+jmespath

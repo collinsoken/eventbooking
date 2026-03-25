@@ -147,7 +147,7 @@ jobs:
           aws-region: ${{ secrets.AWS_REGION }}
 
       - name: Create deployment package
-        run: zip -r deploy.zip . -x "*.git*" -x ".venv/*" -x "__pycache__/*"
+        run: zip -r deploy.zip . -x "*.git*" -x ".venv/*" -x "__pycache__/*" -x "requirements-dev*" -x "*.in"
 
       - name: Deploy to Elastic Beanstalk
         uses: einaregilsson/beanstalk-deploy@v21
@@ -161,7 +161,3 @@ jobs:
           version_label: ${{ github.sha }}
           deployment_package: deploy.zip
 
-      - name: Install EB CLI and run migrations
-        run: |
-          pip install awsebcli
-          eb init eventbooking --region ${{ secrets.AWS_REGION }} --platform "Python 3.14"
