@@ -85,11 +85,11 @@ Superusers are automatically assigned the 'admin' role via a Django signal regis
 -pip install -r requirements-dev.txt
 
 **3. Create a '.env' file in the project folder and added the following keys:**
--SECRET\_KEY=your-local-secret-key
--DATABASE\_URL=postgres://postgres:yourpassword@localhost:5432/eventbooking
--DB\_PASSWORD=your-password
--DJANGO\_SETTINGS\_MODULE=eventbooking.settings.development
--DEFAULT\_FROM\_EMAIL=noreply@eventbooking.com
+-SECRET_KEY=your-local-secret-key
+-DATABASE_URL=postgres://postgres:yourpassword@localhost:5432/eventbooking
+-DB_PASSWORD=your-password
+-DJANGO_SETTINGS_MODULE=eventbooking.settings.development
+-DEFAULT_FROM_EMAIL=noreply@eventbooking.com
 
 **4. Create the database:**
 
@@ -124,7 +124,7 @@ The settings are split into five files to separate concerns across environments:
 |`testing.py`|CI pipeline, uses a dummy secret key|GitHub Actions Django tests job|
 |`build.py`|Docker build for Docker Scout CVE scan, uses a dummy secret key|Dockerfile|
 
-The active settings file is controlled by the `DJANGO\_SETTINGS\_MODULE` environment variable.
+The active settings file is controlled by the `DJANGO_SETTINGS_MODULE` environment variable.
 
 \---
 
@@ -132,11 +132,11 @@ The active settings file is controlled by the `DJANGO\_SETTINGS\_MODULE` environ
 
 The pipeline is defined in `.github/workflows/cicd.yml` and consists of four sequential jobs:
 
-code\_analysis → tests → docker\_scout → deploy
+code_analysis → tests → docker_scout → deploy
 
 Each job only runs if the previous job passes.
 
-#### Job 1 — Static Code Analysis
+#### Job 1 - Static Code Analysis
 
 Runs on every push to `main` and `develop`, and on pull requests to `main`.
 
@@ -147,15 +147,15 @@ Runs on every push to `main` and `develop`, and on pull requests to `main`.
 |pip-audit|Dependency vulnerability scanning against known CVE databases|
 |SonarQube Cloud|Deep static analysis — bugs, code smells, security hotspots, technical debt|
 
-#### Job 2 — Django Tests
+#### Job 2 - Django Tests
 
-Runs PostgreSQL 17 and executes the Django test suite using `testing.py` settings. The `DATABASE\_URL` environment variable is set to the CICD URL, NOT to the production RDS instance.
+Runs PostgreSQL 17 and executes the Django test suite using `testing.py` settings. The `DATABASE_URL` environment variable is set to the CICD URL, NOT to the production RDS instance.
 
-#### Job 3 — Docker Scout CVE Scan
+#### Job 3 - Docker Scout CVE Scan
 
 Builds and pushes a Docker image to Docker Hub, then scans it using Docker Scout for Critical and High severity CVEs. `ignore-base: true` is set to exclude vulnerabilities inherited from the base image that are outside of our control. A `.scout-exceptions.json` file  is used to exclude CVE, which was detected on the initial scan and has no available fix. The exception has a set expiry date for 2026-12-01.
 
-#### Job 4 — Deploy to Elastic Beanstalk
+#### Job 4 - Deploy to Elastic Beanstalk
 
 Only runs on pushes to the `main` branch. Packages the application source code into a ZIP archive (excluding `.venv`, bytecode, development requirements, and `.in` files) and deploys it to AWS Elastic Beanstalk using `einaregilsson/beanstalk-deploy`. The version label uses the commit SHA for traceability.
 
@@ -163,15 +163,15 @@ Only runs on pushes to the `main` branch. Packages the application source code i
 
 |Secret|Description|
 |-|-|
-|`AWS\_ACCESS\_KEY_ID`|AWS access key (refresh each Learner Lab session)|
-|`AWS\_SECRET\_ACCESS\_KEY`|AWS secret key (refresh each Learner Lab session)|
-|`AWS\_SESSION\_TOKEN`|AWS session token (refresh each Learner Lab session)|
-|`AWS\_REGION`|AWS region (e.g. `us-east-1`)|
-|`ALLOWED\_HOSTS`|Comma-separated list of allowed hosts|
-|`CSRF\_TRUSTED\_ORIGINS`|Comma-separated trusted origins for CSRF|
-|`DOCKER\_USERNAME`|Docker Hub username|
-|`DOCKER\_PASSWORD`|Docker Hub password or access token|
-|`SONAR\_TOKEN`|SonarQube Cloud authentication token|
+|`AWS_ACCESS_KEY_ID`|AWS access key (refresh each Learner Lab session)|
+|`AWS_SECRET_ACCESS_KEY`|AWS secret key (refresh each Learner Lab session)|
+|`AWS_SESSION_TOKEN`|AWS session token (refresh each Learner Lab session)|
+|`AWS_REGION`|AWS region (e.g. `us-east-1`)|
+|`ALLOWED_HOSTS`|Comma-separated list of allowed hosts|
+|`CSRF_TRUSTED_ORIGINS`|Comma-separated trusted origins for CSRF|
+|`DOCKER_USERNAME`|Docker Hub username|
+|`DOCKER_PASSWORD`|Docker Hub password or access token|
+|`SONAR_TOKEN`|SonarQube Cloud authentication token|
 
 \---
 
@@ -191,14 +191,14 @@ Only runs on pushes to the `main` branch. Packages the application source code i
 
 **`Procfile`** defines the application process using Gunicorn
 
-**`.platform/hooks/postdeploy/01\_migrate.sh`** runs automatically after each deployment to apply database migrations and collect static files to S3
+**`.platform/hooks/postdeploy/01_migrate.sh`** runs automatically after each deployment to apply database migrations and collect static files to S3
 
 #### Learner Lab Session Checklist
 
 This project was developed AWS Academy Learner Lab credentials expire with each session. On each new session:
 
 1. Copy new credentials from **AWS Details → Show AWS CLI**
-2. Update GitHub Secrets: `AWS\_ACCESS\_KEY\_ID`, `AWS\_SECRET\_ACCESS\_KEY`, `AWS\_SESSION\_TOKEN`
+2. Update GitHub Secrets: `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `AWS_SESSION_TOKEN`
 3. Update EB Environment properties with the same three values
 4. Update local AWS CLI credentials (for local access)
 5. Start RDS instance if stopped (**RDS → Actions → Start**)
@@ -219,8 +219,8 @@ This project was developed AWS Academy Learner Lab credentials expire with each 
 
 #### Security Configuration
 * `DEBUG = False` in production
-* `SECRET\_KEY` read from environment variable and never hardcoded for development or production
-* `ALLOWED\_HOSTS` and `CSRF\_TRUSTED\_ORIGINS` read from environment variables
+* `SECRET_KEY` read from environment variable and never hardcoded for development or production
+* `ALLOWED_HOSTS` and `CSRF_TRUSTED_ORIGINS` read from environment variables
 * AWS credentials are connected Elastic Beanstalk environment configurations
 * `.env` file excluded from version control via `.gitignore`
 * Development requirements excluded from production deployment package
@@ -228,7 +228,7 @@ This project was developed AWS Academy Learner Lab credentials expire with each 
 
 #### HTTPS
 
-HTTPS configuration via AWS Certificate Manager was attempted but could not be completed due to Learner Lab constraints — the Elastic Beanstalk subdomain exceeds the 64-character ACM Common Name limit and DNS validation cannot be completed as the `elasticbeanstalk.com` domain is owned by AWS. The application is fully configured for HTTPS with `SECURE\_SSL\_REDIRECT` and other related settings present in `production.py`.
+HTTPS configuration via AWS Certificate Manager was attempted but could not be completed due to Learner Lab constraints — the Elastic Beanstalk subdomain exceeds the 64-character ACM Common Name limit and DNS validation cannot be completed as the `elasticbeanstalk.com` domain is owned by AWS. The application is fully configured for HTTPS with `SECURE_SSL_REDIRECT` and other related settings present in `production.py`.
 
 \---
 
@@ -238,23 +238,23 @@ HTTPS configuration via AWS Certificate Manager was attempted but could not be c
 
 |Variable|Description|
 |-|-|
-|`DJANGO\_SETTINGS\_MODULE`|`eventbooking.settings.production`|
-|`SECRET\_KEY`|Django secret key|
-|`DATABASE\_URL`|PostgreSQL connection string|
-|`ALLOWED\_HOSTS`|Comma-separated allowed hosts|
-|`CSRF\_TRUSTED\_ORIGINS`|Comma-separated trusted origins|
-|`AWS\_ACCESS\_KEY\_ID`|AWS credentials|
-|`AWS\_SECRET\_ACCESS\_KEY`|AWS credentials|
-|`AWS\_SESSION\_TOKEN`|AWS session token|
-|`AWS\_REGION`|AWS region|
-|`AWS\_STORAGE\_BUCKET\_NAME`|S3 bucket name|
-|`EMAIL\_BACKEND`|Django email backend|
-|`EMAIL\_HOST`|SMTP host|
-|`EMAIL\_PORT`|SMTP port|
-|`EMAIL\_USE\_TLS`|Use TLS for email|
-|`EMAIL\_HOST\_USER`|SMTP username|
-|`EMAIL\_HOST\_PASSWORD`|SMTP password|
-|`DEFAULT\_FROM\_EMAIL`|Default sender email address|
+|`DJANGO_SETTINGS_MODULE`|`eventbooking.settings.production`|
+|`SECRET_KEY`|Django secret key|
+|`DATABASE_URL`|PostgreSQL connection string|
+|`ALLOWED_HOSTS`|Comma-separated allowed hosts|
+|`CSRF_TRUSTED_ORIGINS`|Comma-separated trusted origins|
+|`AWS_ACCESS_KEY_ID`|AWS credentials|
+|`AWS_SECRET_ACCESS_KEY`|AWS credentials|
+|`AWS_SESSION_TOKEN`|AWS session token|
+|`AWS_REGION`|AWS region|
+|`AWS_STORAGE_BUCKET_NAME`|S3 bucket name|
+|`EMAIL_BACKEND`|Django email backend|
+|`EMAIL_HOST`|SMTP host|
+|`EMAIL_PORT`|SMTP port|
+|`EMAIL_USE_TLS`|Use TLS for email|
+|`EMAIL_HOST_USER`|SMTP username|
+|`EMAIL_HOST_PASSWORD`|SMTP password|
+|`DEFAULT_FROM_EMAIL`|Default sender email address|
 
 \---
 
