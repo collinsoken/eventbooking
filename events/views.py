@@ -12,7 +12,7 @@ from bookings.models import Booking
 # View to display the home page with upcoming events
 def home(request):
     # Show only the next 6 upcoming events on the home page
-    upcoming_events = Event.objects.filter(status='upcoming').order_by('date')[:10]
+    upcoming_events = Event.objects.filter(status='upcoming').order_by('date')[:6]
     return render(request, 'events/home.html', {'events': upcoming_events})
 
 
