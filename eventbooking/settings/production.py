@@ -15,11 +15,12 @@ DATABASES = {
 }
 
 INSTALLED_APPS += ["storages"]
- 
+
 AWS_STORAGE_BUCKET_NAME = env("AWS_STORAGE_BUCKET_NAME")
 AWS_S3_REGION_NAME = env("AWS_REGION")
-AWS_S3_CUSTOM_DOMAIN = f"{AWS_STORAGE_BUCKET_NAME}.s3.amazonaws.com"
- 
+AWS_S3_CUSTOM_DOMAIN = f'{AWS_STORAGE_BUCKET_NAME}.s3.{AWS_S3_REGION_NAME}.amazonaws.com'
+AWS_S3_ADDRESSING_STYLE = 'virtual'
+
 STORAGES = {
     "default": {
         "BACKEND": "storages.backends.s3boto3.S3Boto3Storage",
@@ -47,7 +48,6 @@ EMAIL_USE_TLS = env.bool('EMAIL_USE_TLS', default=True)
 EMAIL_HOST_USER = env('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = env('EMAIL_HOST_PASSWORD', default='')
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default='noreply@eventbooking.com')
-DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL')
 
 # Security settings
 # SECURE_SSL_REDIRECT = True
@@ -57,6 +57,4 @@ DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL')
 # CSRF_COOKIE_SECURE = True
 # X_FRAME_OPTIONS = 'DENY'
 
-CSRF_TRUSTED_ORIGINS = [
-    'https://your-elasticbeanstalk-url.elasticbeanstalk.com',
-]
+CSRF_TRUSTED_ORIGINS = env.list('CSRF_TRUSTED_ORIGINS')

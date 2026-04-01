@@ -8,6 +8,8 @@ but also avoid conflicts
 
 DEBUG = False
 
+# This is a dummy key for testing purposes only
+# 'nosec' is used because this is a dummy variable and does not need exposure check
 SECRET_KEY = 'this-is-a-dummy-key-for-docker-build-only-not-used-at-runtime'  # nosec
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1']

@@ -6,5 +6,5 @@ class AccountsConfig(AppConfig):
     name = 'accounts'
 
     def ready(self):
-        # Import signals to ensure admins are registered when account is created
+        # Import signals to ensure admins are registered when app starts up
         import accounts.signals  # noqa: F401

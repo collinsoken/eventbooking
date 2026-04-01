@@ -1,4 +1,4 @@
-name: CI Pipeline
+name: CICD Pipeline
  
 # When to run this pipeline
 on:
@@ -119,7 +119,7 @@ jobs:
           only-severities: critical,high
           exit-code: true
           ignore-base: true
-# ── JOB 4: Deploy to Elastic Beanstalk ───────────────────────
+# JOB 4: Deploy to Elastic Beanstalk
   deploy:
     name: Deploy to Elastic Beanstalk
     runs-on: ubuntu-latest

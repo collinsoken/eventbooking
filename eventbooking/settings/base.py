@@ -25,9 +25,11 @@ INSTALLED_APPS = [
     'crispy_forms',
     'crispy_bootstrap5',
     # Created apps
-    'accounts',
     'events',
     'bookings',
+    # Full app config path for accounts ensures AccountsConfig.ready() is called,
+    # which registers the auto admin role signal on startup
+    'accounts.apps.AccountsConfig',
 ]
 
 MIDDLEWARE = [
